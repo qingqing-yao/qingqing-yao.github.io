@@ -1,3 +1,3 @@
-# qingqingyao-lab.github.io
+# qingqing-yao.github.io
 personal homepage
 ❤️
