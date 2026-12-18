@@ -1,15 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Qingqing Yao</title>
-  <link rel="stylesheet" href="index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qingqing Yao</title>
+    <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
-  <h1>Qingqing Yao</h1>
-  <p>❤️ </p>
-  <p>This is my personal homepage.</p>
 
+    <main class="book" id="book">
 
+        <!-- Left page -->
+        <section class="left-page">
+
+            <div class="cover-title">
+                <h1>Qingqing YAO</h1>
+                <div class="title-line"></div>
+                <p>MY PERSONAL WEBSITE</p>
+            </div>
+
+            <span class="page-number">01</span>
+
+        </section>
+
+        <!-- Right page -->
+<div class="flip-page">
+
+    <section class="right-page front-page">
+
+        <p class="chapter">CHAPTER I</p>
+
+        <h2>关于我</h2>
+
+        <hr>
+
+        <p class="intro">
+            寻找快乐是我最伟大的浪漫主义。<br>
+            你要加入吗？
+        </p>
+
+        <nav class="contents">
+
+    <a href="#" onclick="openPage(event, 'about.md')">
+        01 — About me
+    </a>
+
+    <a href="#" onclick="openPage(event, 'projects.md')">
+        02 — My projects
+    </a>
+
+    <a href="#" onclick="openPage(event, 'life.md')">
+        03 — My life
+    </a>
+
+</nav>
+
+        <span class="page-number">02</span>
+
+    </section>
+
+    <section class="back-page">
+        <span class="page-number">03</span>
+    </section>
+
+</div>
+
+<!-- 翻页后出现的新右页 -->
+
+<section class="right-page next-page">
+
+    <article id="page-content"></article>
+
+    <button class="back-button" onclick="closePage()">
+        ← Back
+    </button>
+
+    <span class="page-number">04</span>
+
+</section>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

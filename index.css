@@ -1,7 +1,328 @@
+/* General settings */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #F5F1E8;
     margin: 0;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #333333;
+    height: 100dvh;
+    padding: 0;
+
+    background-color: #E5DFD3;
+    color: #403A32;
+    font-family: Georgia, serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Book */
+
+.book {
+    display: flex;
+
+    width: 80%;
+    max-width: 1000px;
+
+    height: 85dvh;
+    max-height: 650px;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 10px 0 8px #C5BAA7,
+        0 25px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Left page */
+
+.left-page {
+    width: 50%;
+    position: relative;
+
+    background: linear-gradient(
+        to right,
+        #F8F5ED 0%,
+        #F8F5ED 93%,
+        #D8D0C0 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Name and subtitle */
+
+.cover-title {
+    text-align: center;
+    padding: 18px;
+}
+
+.cover-title h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: normal;
+    margin: 0;
+}
+
+.title-line {
+    width: 85px;
+    height: 1.5px;
+    background-color: #9E9484;
+    margin: 25px auto;
+}
+
+.cover-title p {
+    font-size: 16px;
+    letter-spacing: 5px;
+}
+
+
+/* Right page */
+
+.right-page {
+    width: 50%;
+    position: relative;
+    padding: 6vh 4vw;
+
+    background: linear-gradient(
+        to right,
+        #D8D0C0 0%,
+        #FCF9F2 7%,
+        #FCF9F2 100%
+    );
+}
+
+.chapter {
+    font-size: 17px;
+    letter-spacing: 5px;
+    margin: 0 0 25px;
+}
+
+.right-page h2 {
+    font-size: 56px;
+    font-weight: normal;
+    margin: 0 0 20px;
+}
+
+.right-page hr {
+    border: none;
+    border-top: 1px solid #BDB4A4;
+}
+
+.intro {
+    font-size: 23px;
+    line-height: 1.7;
+}
+
+
+/* Table of contents */
+
+.contents {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5vh;
+    gap: 16px;
+}
+
+.contents a {
+    color: #403A32;
+    font-size: 27px;
+    text-decoration: none;
+}
+
+.contents a:hover {
+    color: #9E9484;
+}
+
+
+/* Page numbers */
+
+.page-number {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .book {
+        flex-direction: column;
+    }
+
+    .left-page,
+    .right-page {
+        width: 100%;
+        min-height: 500px;
+        background: #F8F5ED;
+    }
+
+    .right-page {
+        padding: 50px 30px 80px;
+    }
+
+    .right-page h2 {
+        font-size: 40px;
+    }
+
+    .contents {
+        margin-top: 50px;
+    }
+}
+
+.cover-title h1 {
+    font-size: 36px;
+}
+
+.cover-title p {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.chapter {
+    font-size: 13px;
+}
+
+.front-page h2,
+.right-page h2 {
+    font-size: 32px;
+}
+
+.intro {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.contents a {
+    font-size: 20px;
+}
+
+.page-number {
+    font-size: 12px;
+}
+
+/* 3D book */
+
+.book {
+    position: relative;
+    perspective: 2000px;
+    overflow: visible;
+}
+
+/* 翻动的纸张 */
+
+.flip-page {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s ease-in-out;
+
+    z-index: 10;
+}
+
+/* 纸张正面和背面 */
+
+.front-page,
+.back-page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* 纸张背面 */
+
+.back-page {
+    background-color: #F5F1E8;
+    transform: rotateY(180deg);
+
+    box-shadow:
+        inset -25px 0 30px -20px #B8AE99;
+}
+
+/* 翻页后的状态 */
+
+.book.flipped .flip-page {
+    transform: rotateY(-180deg);
+}
+
+/* 新右页 */
+
+.next-page {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* 返回按钮 */
+
+.back-button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    color: #403A32;
+    cursor: pointer;
+
+    position: absolute;
+    bottom: 60px;
+    left: 40px;
+}
+
+.back-button:hover {
+    color: #9E9484;
+}
+
+#page-content {
+    height: calc(100% - 85px);
+    overflow-y: auto;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+#page-content h1 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+#page-content h2 {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+#page-content p {
+    margin-bottom: 18px;
+}
+
+#page-content img {
+    max-width: 100%;
+    border-radius: 4px;
 }
